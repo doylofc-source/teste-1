@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuários - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>Gerenciar Usuários</h1>
+
+<a href="dashboard.html">← Voltar</a>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Email</th>
+      <th>Tipo</th>
+      <th>Ação</th>
+    </tr>
+  </thead>
+  <tbody id="lista"></tbody>
+</table>
+
+<script>
+fetch('/admin/users')
+  .then(res => res.json())
+  .then(users => {
+    document.getElementById('lista').innerHTML =
+      users.map(u => `
+        <tr>
+          <td>${u.id}</td>
+          <td>${u.nome}</td>
+          <td>${u.email}</td>
+          <td>${u.tipo}</td>
+          <td>
+            ${u.tipo !== 'admin'
+              ? `<form method="POST" action="/admin/users/delete/${u.id}">
+                   <button>Excluir</button>
+                 </form>`
+              : 'ADMIN'}
+          </td>
+        </tr>
+      `).join('');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎮 Game Store</h1>
+  <button id="themeToggle" class="theme-btn">🌙 / ☀️</button>
+</header>
+
+<div class="container">
+  <div id="games"></div>
+</div>
+
+<footer>© Game Store</footer>
+
+<script src="/js/theme.js"></script>
+<script>
+fetch('/games')
+  .then(r => r.json())
+  .then(games => {
+    document.getElementById('games').innerHTML =
+      games.map(g => `
+        <div class="card">
+          <h2>${g.nome}</h2>
+          <p>${g.descricao}</p>
+          <strong>R$ ${g.preco}</strong><br><br>
+          <a href="/uploads/${g.arquivo}">
+            <button>Download</button>
+          </a>
+        </div>
+      `).join('');
+  });
+</script>
+
+</body>
+</html>
